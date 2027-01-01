@@ -1,38 +1,30 @@
-# Youssef Yasser Portfolio — Angular Version
+# Youssef Yasser | Angular Portfolio
 
-## Project Structure
-```
-src/app/
-  app.component.*       — Root shell (navbar + router-outlet + preloader)
-  app.routes.ts         — All page routes
-  app.config.ts         — App configuration (HttpClient, hash routing)
-  navbar/               — Sticky navigation with theme toggle
-  home/                 — Home page (hero, projects, skills, etc.)
-  about/                — About page (education, interests)
-  certificates/         — Certificates with filter/sort/modal
-  contact/              — Contact form (Formspree)
-  preloader/            — Loading screen
-  sheets.service.ts     — Google Sheets CMS integration
-  github.service.ts     — GitHub API integration
-  theme.service.ts      — Dark/light theme + particles.js
-src/styles.css          — All global CSS
-```
+![Angular](https://img.shields.io/badge/Angular-17-DD0031?logo=angular&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 
-## How to Run Locally
+An Angular 17 personal portfolio presenting AI/software engineering projects, technical background, certificates and ways to get in touch. Dynamic content is separated into services rather than hardcoded into every page.
+
+## Architecture
+
+- Angular standalone components and Router: home, about, certificates and contact views.
+- RxJS/HttpClient services: fetch recent public GitHub repositories and portfolio content from configured Google Sheets, with fallbacks.
+- Shared theme and loading services, reusable navigation, responsive CSS, and local media assets.
+
+| Source | Role |
+|---|---|
+| [app.routes.ts](src/app/app.routes.ts) | Route table |
+| [github.service.ts](src/app/github.service.ts) | Repository fetch and language icon handling |
+| [sheets.service.ts](src/app/sheets.service.ts) | Settings, certificates, experience and featured projects |
+| [theme.service.ts](src/app/theme.service.ts) | Theme state |
+| [styles.css](src/styles.css) | Global visual styles |
+
+## Local development
+
 ```bash
 npm install
-ng serve
-```
-Open http://localhost:4200
-
-## How to Deploy
-```bash
-ng build --configuration=production
-# Push dist/portfolio/browser/ to your hosting
+npm start
 ```
 
-## Notes
-- Uses **hash routing** (`/#/about`) for GitHub Pages compatibility
-- Media files (images, CV, favicon) must be placed in `src/public/media/`
-- Angular.json is configured to copy `src/public/` to the build output root
-- Chatbase widget and particles.js are loaded from CDN in index.html
+Open http://localhost:4200. For an optimized static build, run `npm run build`. Configure your own data sources and restrict any browser-facing Google API keys to the required APIs and approved origins. Never store private credentials in frontend source.
+
+The application relies on external API availability; failed requests may return empty data. No live deployment or successful build is asserted by this README.
